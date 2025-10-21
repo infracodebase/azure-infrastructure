@@ -1,0 +1,44 @@
+# Azure Landing Zone Configuration Example
+# Copy this file to terraform.tfvars and customize for your environment
+
+# Environment Configuration
+environment = "prod"
+location    = "East US 2"
+secondary_location = "West US 2"
+
+# Organization Configuration
+organization_name = "contoso"
+project_name     = "webapp"
+
+# Networking Configuration
+hub_vnet_address_space   = ["10.0.0.0/16"]
+spoke_vnet_address_space = ["10.1.0.0/16"]
+
+# VM Configuration
+vm_admin_username = "azureadmin"
+frontend_vm_count = 2
+backend_vm_count  = 2
+frontend_vm_size  = "Standard_D2s_v3"
+backend_vm_size   = "Standard_D2s_v3"
+
+# Security Configuration
+allowed_source_ip_ranges = ["203.0.113.0/24"] # Update with your public IP ranges
+enable_ddos_protection   = true
+
+# Monitoring Configuration
+log_retention_days = 90
+enable_monitoring  = true
+
+# Tags
+tags = {
+  Environment   = "prod"
+  Project       = "Azure-Landing-Zone"
+  Owner         = "Platform-Team"
+  CostCenter    = "IT-001"
+  Criticality   = "High"
+  DataClass     = "Internal"
+  Architecture  = "Well-Architected"
+  Compliance    = "SOC2-TypeII"
+  Backup        = "Required"
+  Monitoring    = "24x7"
+}
